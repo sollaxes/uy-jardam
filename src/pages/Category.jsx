@@ -16,6 +16,17 @@ export default function Category() {
       <ol className="steps">
         {c.steps.map((s, i) => <li key={i}>{s}</li>)}
       </ol>
+
+      <section className="box box-dont">
+        <h2>⛔ Нельзя</h2>
+        <ul>{c.dont.map((s, i) => <li key={i}>{s}</li>)}</ul>
+      </section>
+
+      <section className="box box-call">
+        <h2>📞 Сразу звоните, если</h2>
+        <ul>{c.callIf.map((s, i) => <li key={i}>{s}</li>)}</ul>
+      </section>
+
       <a className="call-112" href={`tel:${c.call}`}>📞 Позвонить {c.call}</a>
     </>
   )

@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { groups, getChip } from '../data/symptoms.js'
-import { getCategory } from '../data/categories.js'
+import { assess } from '../logic/assess.js'
+
+// How each danger level is shown to the user
+const LEVELS = {
+  red: '🔴 Опасно для жизни',
+  yellow: '🟡 Действуйте сейчас',
+  green: '🟢 Может подождать'
+}
 
 // "Что случилось?" builder: the user taps chips instead of typing.
-// Several chips can be selected. Red chips (gas, smoke, sparks...) show an
-// urgent link to the matching SOS instruction right away.
-// The full answer (danger level + what to do) comes in the next step.
+// Several chips can be selected. All selected chips are combined
+// into one answer by assess(): danger level + one instruction.
 export default function SymptomBuilder() {
   const [selected, setSelected] = useState([])
 
@@ -14,20 +20,12 @@ export default function SymptomBuilder() {
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   const chips = selected.map(getChip)
-  const red = chips.filter((c) => c.level === 'red')
-  // For each red chip, its strongest hint that has an SOS instruction
-  const urgent = [...new Set(red.map((c) => topSosHint(c)).filter(Boolean))].map(getCategory)
+  const result = assess(selected) // one answer for all selected chips
 
   return (
     <section className="builder">
       <h2 className="section-title">Что случилось?</h2>
       <p className="builder-hint">Отметьте всё, что подходит. Можно выбрать несколько.</p>
-
-      {urgent.map((cat) => (
-        <Link key={cat.id} to={`/sos/${cat.id}`} className="urgent">
-          🔴 Опасно! Откройте инструкцию: {cat.icon} {cat.title} →
-        </Link>
-      ))}
 
       {groups.map((g) => (
         <div key={g.id} className="chip-group">
@@ -48,6 +46,28 @@ export default function SymptomBuilder() {
         </div>
       ))}
 
+      {result && (
+        <div className={`result result-${result.level}`}>
+          <p className="result-level">{LEVELS[result.level]}</p>
+          {result.main ? (
+            <>
+              <h3>{result.main.icon} {result.main.title}</h3>
+              <ol className="steps">
+                {result.main.steps.map((s, i) => <li key={i}>{s}</li>)}
+              </ol>
+              <div className="box box-dont">
+                <h2>⛔ Нельзя</h2>
+                <ul>{result.main.dont.map((s, i) => <li key={i}>{s}</li>)}</ul>
+              </div>
+              <a className="call-112" href={`tel:${result.main.call}`}>📞 Позвонить {result.main.call}</a>
+              <Link to={`/sos/${result.main.id}`} className="result-more">Полная инструкция →</Link>
+            </>
+          ) : (
+            <p>Подробной инструкции для этого пока нет. Если есть угроза жизни, звоните 112.</p>
+          )}
+        </div>
+      )}
+
       {selected.length > 0 && (
         <div className="selection">
           <p><strong>Вы выбрали:</strong> {chips.map((c) => c.label).join(', ')}</p>
@@ -56,10 +76,4 @@ export default function SymptomBuilder() {
       )}
     </section>
   )
-}
-
-function topSosHint(chip) {
-  return Object.entries(chip.hints)
-    .filter(([id]) => getCategory(id))
-    .sort((a, b) => b[1] - a[1])[0]?.[0]
 }

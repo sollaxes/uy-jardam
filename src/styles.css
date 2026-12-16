@@ -69,3 +69,10 @@ body { margin: 0; }
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .btn-ghost { background: #fff; color: var(--red); border: 1px solid var(--red); }
+
+.box { border-radius: 14px; padding: 12px 14px; margin: 16px 0; }
+.box h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.box ul { margin: 0; padding-left: 20px; line-height: 1.45; }
+.box li { margin-bottom: 6px; }
+.box-dont { background: #fdecea; }
+.box-call { background: #fff4e5; }

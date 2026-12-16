@@ -46,3 +46,25 @@ Give residents of Bishkek a simple, fast, offline-first app that tells them **wh
 Industrial internship (Project track), Fall 2026.
 
 > Disclaimer: the app gives first-step guidance only. In any danger to life, call 112 or the relevant emergency service immediately.
+
+## How to run
+
+```bash
+npm install
+npm run dev       # development server at http://localhost:5173
+npm run build     # production build in dist/ (with service worker)
+npm run preview   # serve the build to test the PWA and offline mode
+```
+
+## Project structure
+
+```
+src/
+  main.jsx            entry point, router
+  App.jsx             screens and bottom navigation
+  data/categories.js  SOS categories and offline steps
+  data/numbers.js     Bishkek emergency numbers
+  pages/              Home (SOS), Category, Numbers, MyHome, Chat
+public/               app icons
+vite.config.js        Vite + PWA (manifest and service worker)
+```

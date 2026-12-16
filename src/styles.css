@@ -79,5 +79,19 @@ body { margin: 0; }
 
 .section-title { font-size: 1.15rem; margin: 8px 0 10px; }
 .emergency { margin-bottom: 20px; }
-.builder-teaser { border: 1px dashed #bbb; border-radius: 16px; padding: 12px 14px; }
-.builder-teaser p { margin: 0; color: var(--muted); }
+
+.builder { border-top: 1px solid #eee; padding-top: 8px; }
+.builder-hint { color: var(--muted); margin: 0 0 12px; }
+.chip-group h3 { font-size: 0.95rem; margin: 14px 0 8px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 999px;
+  border: 1px solid #ccc; background: #fff; color: var(--text); cursor: pointer;
+}
+.chip-on { background: var(--red); border-color: var(--red); color: #fff; }
+.urgent {
+  display: block; background: #b71c1c; color: #fff; font-weight: 700; padding: 12px 14px;
+  border-radius: 12px; text-decoration: none; margin-bottom: 10px;
+}
+.selection { margin-top: 16px; padding: 12px; background: #f6f6f6; border-radius: 12px; }
+.selection p { margin: 0 0 10px; }

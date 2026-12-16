@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.js'
+import SymptomBuilder from '../components/SymptomBuilder.jsx'
 
 export default function Home() {
   return (
@@ -20,10 +21,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="builder-teaser">
-        <h2 className="section-title">Что случилось?</h2>
-        <p>Скоро здесь можно будет выбрать, что вы чувствуете, видите и слышите, и приложение подскажет, что делать.</p>
-      </section>
+      <SymptomBuilder />
       <p className="disclaimer">
         Приложение подсказывает первые шаги. Если есть угроза жизни, сразу звоните 112.
       </p>

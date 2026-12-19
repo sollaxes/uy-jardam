@@ -1,5 +1,5 @@
 import { getChip } from '../data/symptoms.js'
-import { getCategory } from '../data/categories.js'
+import { getSituation } from '../data/situations.js'
 
 // Danger levels from lowest to highest
 const LEVEL_ORDER = { green: 0, yellow: 1, red: 2 }
@@ -32,12 +32,12 @@ export function assess(selectedIds) {
     .flatMap((c) => Object.keys(c.hints))
 
   const ranked = Object.entries(scores)
-    .filter(([id]) => getCategory(id)) // only situations that have an instruction
+    .filter(([id]) => getSituation(id)) // only situations that have an instruction
     .map(([id, score]) => ({ id, score, urgent: urgentIds.includes(id) }))
     .sort((a, b) => b.urgent - a.urgent || b.score - a.score)
 
-  // 4. One answer: the most important situation (or null if none fits yet)
-  const main = ranked.length > 0 ? getCategory(ranked[0].id) : null
+  // 4. One answer: the most important situation (SOS or everyday) (or null if none fits yet)
+  const main = ranked.length > 0 ? getSituation(ranked[0].id) : null
 
   return { level, main }
 }

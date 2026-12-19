@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
-import { getCategory } from '../data/categories.js'
+import { getSituation } from '../data/situations.js'
 
 export default function Category() {
   const { id } = useParams()
-  const c = getCategory(id)
+  const c = getSituation(id)
   if (!c) return <p>Категория не найдена. <Link to="/">На главную</Link></p>
 
   return (

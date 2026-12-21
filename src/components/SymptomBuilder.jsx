@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { groups, getChip } from '../data/symptoms.js'
 import { assess } from '../logic/assess.js'
+import { matchText } from '../logic/textMatch.js'
 
 // How each danger level is shown to the user
 const LEVELS = {
@@ -15,12 +16,18 @@ const LEVELS = {
 // into one answer by assess(): danger level + one instruction.
 export default function SymptomBuilder() {
   const [selected, setSelected] = useState([])
+  const [text, setText] = useState('') // optional "своё" description
 
   const toggle = (id) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
+  // Chips found in the typed text are added to the tapped ones
+  const fromText = matchText(text).filter((id) => !selected.includes(id))
+  const all = [...selected, ...fromText]
+
   const chips = selected.map(getChip)
-  const result = assess(selected) // one answer for all selected chips
+  const result = assess(all) // one answer for all chips (tapped + from text)
+  const nothingFound = text.trim().length >= 3 && matchText(text).length === 0
 
   return (
     <section className="builder">
@@ -46,6 +53,26 @@ export default function SymptomBuilder() {
         </div>
       ))}
 
+      <div className="own-text">
+        <h3>Опишите своими словами (необязательно)</h3>
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          rows={3}
+          placeholder="Например: на кухне шипит труба и пахнет газом"
+        />
+        {fromText.length > 0 && (
+          <p className="own-text-found">
+            Нашли в тексте: {fromText.map((id) => getChip(id).label).join(', ')}
+          </p>
+        )}
+        {nothingFound && (
+          <p className="own-text-none">
+            Не поняли описание. Отметьте признаки выше. Скоро здесь будет отвечать ИИ-помощник.
+          </p>
+        )}
+      </div>
+
       {result && (
         <div className={`result result-${result.level}`}>
           <p className="result-level">{LEVELS[result.level]}</p>
@@ -68,10 +95,10 @@ export default function SymptomBuilder() {
         </div>
       )}
 
-      {selected.length > 0 && (
+      {all.length > 0 && (
         <div className="selection">
-          <p><strong>Вы выбрали:</strong> {chips.map((c) => c.label).join(', ')}</p>
-          <button type="button" className="btn btn-ghost" onClick={() => setSelected([])}>Сбросить</button>
+          {chips.length > 0 && <p><strong>Вы выбрали:</strong> {chips.map((c) => c.label).join(', ')}</p>}
+          <button type="button" className="btn btn-ghost" onClick={() => { setSelected([]); setText('') }}>Сбросить</button>
         </div>
       )}
     </section>

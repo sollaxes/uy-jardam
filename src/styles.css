@@ -98,3 +98,11 @@ body { margin: 0; }
 .result-more { display: block; text-align: center; color: var(--red); margin-top: 10px; }
 .selection { margin-top: 16px; padding: 12px; background: #f6f6f6; border-radius: 12px; }
 .selection p { margin: 0 0 10px; }
+/* "Опишите своими словами" field under the chips */
+.own-text h3 { font-size: 0.95rem; margin: 16px 0 8px; color: var(--muted); }
+.own-text textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit;
+  border: 1px solid #ddd; border-radius: 12px; resize: vertical;
+}
+.own-text-found { margin: 8px 0 0; font-size: 0.9rem; }
+.own-text-none { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
